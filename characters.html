@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жители конфетного королевства</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff5ed,#f1e5ff,#ffe5ef);font-family:Nunito,sans-serif;color:#51405e;min-height:100vh}
+header{text-align:center;padding:45px 18px 25px}
+h1{font-size:clamp(28px,6vw,48px);margin:0;color:#855a9e}
+header p{font-size:16px}
+.container{max-width:1050px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#ffffffd9;border:1px solid #fff;border-radius:25px;padding:24px;text-align:center;box-shadow:0 12px 30px #88639a18;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 35px #88639a30}
+.avatar{font-size:76px;background:linear-gradient(135deg,#fce3ee,#e9dcff);border-radius:22px;padding:20px;margin-bottom:15px}
+h2{margin:8px 0;color:#79538e}
+.role{color:#b078a2;font-weight:800;font-size:13px;text-transform:uppercase}
+.description{min-height:65px;line-height:1.55}
+button{border:0;border-radius:14px;padding:12px 17px;background:#a77ac0;color:white;font:inherit;font-weight:800;cursor:pointer;margin:5px;transition:.2s}
+button:hover{background:#855a9e;transform:scale(1.04)}
+button.secondary{background:#f3d9e8;color:#79538e}
+.dialog{margin-top:12px;padding:14px;background:#faf0fa;border-radius:14px;line-height:1.5;display:none}
+footer{text-align:center;padding:35px;color:#987b9f}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:45px">🍬 👑 🍭</div>
+<h1>Жители конфетного королевства</h1>
+<p>Познакомься с теми, кто делает этот мир живым!</p>
+</header>
+<main class="container">
+<div class="grid" id="characters"></div>
+</main>
+<footer>Конфетная Шляпа · Истории начинаются со знакомства 💜</footer>
+<script>
+const people=[
+{name:"Арчи",role:"Исследователь",emoji:"🧙🏻‍♂️",desc:"Любознательный путешественник, который знает множество тайн королевства.",hello:"Привет! Я Арчи. В этом мире ещё столько всего предстоит открыть!"},
+{name:"Бруно",role:"Мастер кухни",emoji:"👨🏻‍🍳",desc:"Настоящий мастер десертов. Всегда готов поделиться кулинарным секретом.",hello:"Добро пожаловать! Хочешь узнать секрет идеального десерта?"},
+{name:"Люми",role:"Хранительница света",emoji:"🧚🏻‍♀️",desc:"Добрая и загадочная жительница, которая верит в силу маленьких чудес.",hello:"Привет! Пусть сегодня случится что-нибудь волшебное!"},
+{name:"Мира",role:"Художница",emoji:"👩🏻‍🎨",desc:"Создаёт красоту и украшает королевство необычными цветами.",hello:"Привет! Как насчёт добавить немного красок в этот день?"},
+{name:"Тома",role:"Собиратель",emoji:"🧑🏻‍🌾",desc:"Знает, где искать самые редкие ингредиенты для сладостей.",hello:"Здравствуй! В лесу сегодня можно найти кое-что интересное!"},
+{name:"Феликс",role:"Кот-хранитель",emoji:"🐈",desc:"Таинственный кот, который замечает больше, чем кажется.",hello:"Мяу! Ты ведь принёс что-нибудь вкусное?"}
+];
+const root=document.getElementById("characters");
+people.forEach((p,i)=>{
+const card=document.createElement("article");
+card.className="card";
+card.innerHTML=`
+<div class="avatar">${p.emoji}</div>
+<div class="role">${p.role}</div>
+<h2>${p.name}</h2>
+<p class="description">${p.desc}</p>
+<button onclick="talk(${i})">💬 Познакомиться</button>
+<button class="secondary" onclick="speak(${i})">🔊 Озвучить</button>
+<div class="dialog" id="dialog${i}"></div>`;
+root.appendChild(card);
+});
+function talk(i){
+const d=document.getElementById("dialog"+i);
+d.style.display="block";
+d.textContent=people[i].hello;
+}
+function speak(i){
+if(!("speechSynthesis" in window)){
+alert("Озвучивание не поддерживается этим браузером.");
+return;
+}
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(people[i].hello);
+u.lang="ru-RU";
+u.rate=.92;
+u.pitch=1.08;
+speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
