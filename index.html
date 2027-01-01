@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f4">
+<title>Конфетная шляпа — сладости с характером</title>
+<meta name="description" content="Конфетная шляпа — коллекция шоколада, трюфелей, карамели, мармелада и авторских десертов.">
+<style>
+:root{
+ --cream:#fff8f2;--paper:#fffdfb;--ink:#392b3d;--muted:#806f7d;
+ --plum:#65445f;--pink:#efb9c9;--lilac:#d9c9ec;--gold:#c89e55;
+ --line:#eadfe5;--shadow:0 18px 55px rgba(79,48,72,.10);--radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,242,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,223,229,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:19px}
+.logo-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#f3c7d4,#d8c8ed);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 18px #d9c3d466}
+nav{display:flex;gap:25px;color:var(--muted);font-size:13px;font-weight:650}
+nav a:hover{color:var(--plum)}
+.nav-cta,.btn{border:0;border-radius:999px;background:var(--plum);color:white;padding:12px 19px;font-weight:750;cursor:pointer;transition:.25s;box-shadow:0 8px 20px #65445f25}
+.nav-cta:hover,.btn:hover{transform:translateY(-3px);background:#4f344b}
+.hero{padding:78px 0 62px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--plum);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}
+.eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+h1{font-family:Georgia,serif;font-size:clamp(48px,6.6vw,82px);line-height:.98;letter-spacing:-.055em;font-weight:500;margin:20px 0}
+h1 em{color:#a46b91;font-weight:500}
+.hero p{max-width:510px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;gap:13px;align-items:center;margin-top:27px;flex-wrap:wrap}
+.btn-light{background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 19px;font-weight:750}
+.hero-note{font-size:12px;color:var(--muted);margin-top:22px}
+.art{min-height:440px;position:relative;display:grid;place-items:center}
+.art-halo{position:absolute;width:min(410px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#f6dce5 38%,#e0d1ef 75%,#d4c0df 100%);box-shadow:inset -18px -20px 50px #9f759122,0 30px 80px #b58cae30}
+.hat{position:relative;width:260px;height:245px;transform:rotate(-8deg);animation:float 5s ease-in-out infinite}
+.hat-top{position:absolute;left:48px;top:10px;width:165px;height:170px;background:linear-gradient(120deg,#76506e,#4e344f);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:18px;filter:drop-shadow(8px 12px 10px #68465c44)}
+.hat-band{position:absolute;left:34px;top:151px;width:193px;height:34px;border-radius:50%;background:linear-gradient(90deg,#d9a7bc,#f4d5dd,#c79dba);transform:rotate(-1deg)}
+.hat-brim{position:absolute;left:0;top:174px;width:265px;height:58px;border-radius:50%;background:linear-gradient(180deg,#815b79,#4c344e);box-shadow:0 15px 20px #67445b33}
+.hat-star{position:absolute;top:55px;left:115px;color:#f5d99e;font-size:42px;text-shadow:0 0 18px #f8dca8}
+.sweet{position:absolute;font-size:38px;filter:drop-shadow(0 8px 8px #65445f22);animation:float 4s ease-in-out infinite}
+.s1{top:52px;right:5%;animation-delay:-1s}.s2{bottom:42px;left:4%;animation-delay:-2s}.s3{top:15%;left:5%;animation-delay:-3s}.s4{bottom:12%;right:8%;animation-delay:-.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(-5deg)}}
+.section{padding:76px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#a47791;font-weight:850}
+h2{font:500 clamp(34px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+.sub{color:var(--muted);max-width:550px;margin:0}
+.catalog-tools{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+.search{flex:1;min-width:210px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 17px;outline:none}
+.search:focus{border-color:#b78aa8;box-shadow:0 0 0 3px #d9c9ec55}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:10px 14px;font-size:12px;font-weight:750;cursor:pointer;transition:.2s}
+.filter.active,.filter:hover{background:var(--plum);border-color:var(--plum);color:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:21px;overflow:hidden;transition:.3s;box-shadow:0 8px 28px #5a3b5010}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.product-art{height:175px;display:grid;place-items:center;font-size:65px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f8e6e9,#e8def3)}
+.product:nth-child(3n+2) .product-art{background:linear-gradient(135deg,#f8e9d9,#f2d5df)}
+.product:nth-child(3n) .product-art{background:linear-gradient(135deg,#e8e0f2,#f8e9ef)}
+.product-art:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #fff9;border-radius:50%;transform:scale(1.35)}
+.product-art span{z-index:1;filter:drop-shadow(0 10px 9px #65445f22);transition:.3s}
+.product:hover .product-art span{transform:scale(1.12) rotate(-7deg)}
+.product-body{padding:17px}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a47791;font-weight:850}
+.product h3{font:500 21px Georgia,serif;margin:5px 0}
+.product p{font-size:12px;color:var(--muted);margin:0 0 14px;min-height:38px}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:850;color:var(--plum)}
+.more{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.story{background:#f1e8f1;position:relative;overflow:hidden}
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.story-art{min-height:340px;border-radius:30px;background:linear-gradient(145deg,#e6d7ed,#f8dce2);display:grid;place-items:center;position:relative;overflow:hidden}
+.story-art .big{font-size:130px;filter:drop-shadow(0 20px 15px #67445b33)}
+.story-art:before,.story-art:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:260px;height:260px}
+.story-art:after{width:330px;height:330px}
+.story-copy p{color:#756579}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.value{padding:17px;background:#fff9;border:1px solid #fff;border-radius:16px}
+.value b{display:block;font:500 18px Georgia,serif;margin-bottom:4px}
+.value span{font-size:11px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:175px 175px;gap:13px}
+.gallery div{border-radius:20px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#f2dce5,#e5d9f0);overflow:hidden;transition:.3s}
+.gallery div:hover{transform:scale(1.02)}
+.gallery div:first-child{grid-row:span 2;font-size:90px;background:linear-gradient(145deg,#ead8e8,#f5d9df)}
+.gallery div:nth-child(2){background:linear-gradient(135deg,#f8e8d9,#f0d4df)}
+.gallery div:nth-child(3){background:linear-gradient(135deg,#e3d9ef,#f8e6e9)}
+.gallery div:nth-child(4){background:linear-gradient(135deg,#f3e5d7,#e6d8ed)}
+.gallery div:nth-child(5){background:linear-gradient(135deg,#efd6e2,#e3dff0)}
+.quote{margin-top:70px;padding:35px;border-radius:24px;background:#fff;border:1px solid var(--line);text-align:center}
+.quote p{font:italic 27px/1.35 Georgia,serif;margin:0 auto 12px;max-width:700px}
+.quote small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:10px;font-weight:800}
+.contact{background:#49364b;color:white;padding:65px 0}
+.contact-grid{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.contact p{color:#e2d5e0;max-width:550px}
+.contact .btn{background:#f2c6d4;color:#49364b;box-shadow:none}
+footer{padding:22px 0;color:var(--muted);font-size:11px}
+.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#241a28a8;display:none;place-items:center;padding:20px;z-index:50}
+.modal.open{display:grid}
+.modal-box{background:var(--paper);border-radius:24px;padding:27px;max-width:430px;width:100%;position:relative;box-shadow:var(--shadow)}
+.close{position:absolute;right:15px;top:12px;border:0;background:#f2eaf0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}
+.modal-emoji{font-size:58px}.modal-box h3{font:500 27px Georgia,serif;margin:5px 0}.modal-box p{color:var(--muted);font-size:14px}
+@media(max-width:800px){nav{display:none}.hero-grid,.story-grid{grid-template-columns:1fr}.hero{padding-top:48px}.art{min-height:340px}.cards{grid-template-columns:repeat(2,1fr)}.section{padding:58px 0}.story-grid{gap:25px}.contact-grid{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.nav{height:66px}.nav-cta{padding:10px 13px;font-size:11px}.logo{font-size:16px}.hero{padding:42px 0}.hero-grid{gap:12px}h1{font-size:53px}.art{min-height:285px}.hat{transform:scale(.82) rotate(-8deg)}.section-head{display:block}.cards{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:125px;font-size:48px}.product-body{padding:12px}.product h3{font-size:17px}.product p{font-size:11px;min-height:50px}.price{font-size:12px}.more{padding:7px 9px}.values{grid-template-columns:1fr}.gallery{grid-template-rows:120px 120px;gap:8px}.gallery div{font-size:38px}.gallery div:first-child{font-size:65px}.quote{padding:25px 17px;margin-top:45px}.quote p{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home"><span class="logo-mark">🎩</span><span>КОНФЕТНАЯ ШЛЯПА</span></a>
+  <nav><a href="#catalog">Коллекции</a><a href="#story">О бренде</a><a href="#gallery">Галерея</a><a href="#contact">Контакты</a></nav>
+  <a class="nav-cta" href="#catalog">Открыть каталог</a>
+ </div>
+</header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+ <div><div class="eyebrow">Маленькая фабрика больших эмоций</div>
+  <h1>Сладкое<br>с <em>характером.</em></h1>
+  <p>Добро пожаловать в мир, где шоколад встречается с фантазией, карамель становится искусством, а каждая коробочка хранит маленький праздник.</p>
+  <div class="hero-actions"><a class="btn" href="#catalog">Исследовать сладости ↗</a><a class="btn-light" href="#story">Наша история</a></div>
+  <div class="hero-note">✦ Вдохновение в каждом вкусе · Красота в каждой детали</div>
+ </div>
+ <div class="art" aria-label="Иллюстрация волшебной шляпы"><div class="art-halo"></div><div class="hat"><div class="hat-top"></div><div class="hat-band"></div><div class="hat-brim"></div><div class="hat-star">✦</div></div><span class="sweet s1">🍬</span><span class="sweet s2">🍓</span><span class="sweet s3">🍫</span><span class="sweet s4">✨</span></div>
+</div></section>
+<section class="section" id="catalog"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Витрина вкусов</div><h2>Выбери своё волшебство</h2><p class="sub">Десять направлений и целая россыпь сладких идей. Найди то, что поднимет настроение.</p></div></div>
+ <div class="catalog-tools"><input class="search" id="search" type="search" placeholder="Найти сладость или вкус…"><div class="filters" id="filters"></div></div>
+ <div class="cards" id="cards"></div>
+</div></section>
+<section class="section story" id="story"><div class="wrap story-grid">
+ <div class="story-art"><span class="big">🎩🍫</span></div>
+ <div class="story-copy"><div class="kicker">За каждой сладостью — идея</div><h2>История «Конфетной шляпы»</h2>
+  <p>«Конфетная шляпа» родилась из простой мысли: сладости могут быть не просто угощением, а способом подарить эмоцию. Мы представляем мир, в котором привычные вкусы получают необычный образ, а детали создают настроение.</p>
+  <p>Наша философия — фантазия, внимание к мелочам и радость открытия. Мы любим сочетать знакомое и неожиданное, играть с формами и создавать коллекции, которые хочется рассматривать.</p>
+  <div class="values"><div class="value"><b>Фантазия</b><span>Смелые идеи и необычные сочетания</span></div><div class="value"><b>Эстетика</b><span>Красота формы и упаковки</span></div><div class="value"><b>Настроение</b><span>Маленький праздник каждый день</span></div></div>
+ </div>
+</div></section>
+<section class="section" id="gallery"><div class="wrap"><div class="section-head"><div><div class="kicker">Сладкое вдохновение</div><h2>Галерея настроения</h2><p class="sub">Цвета, формы и вкусы, из которых складывается наш сказочный мир.</p></div></div>
+ <div class="gallery"><div>🍫</div><div>🍓</div><div>🍭</div><div>🧁</div><div>🍬</div></div>
+ <div class="quote"><p>«Каждая сладость — маленькое произведение искусства»</p><small>Философия «Конфетной шляпы»</small></div>
+</div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="kicker" style="color:#e8bdd0">До встречи в мире сладостей</div><h2>Пусть день станет слаще</h2><p>Это демонстрационная концепция бренда и каталога. Здесь можно разместить реальные контакты, адреса социальных сетей и информацию о заказах, когда они будут готовы.</p></div><a class="btn" href="#home">Вернуться наверх ↑</a></div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© 2027 «Конфетная шляпа» · Концепция сайта</span><span>Создано с фантазией ✦</span></div></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close" aria-label="Закрыть">×</button><div class="modal-emoji" id="mEmoji"></div><div class="tag" id="mCat"></div><h3 id="mTitle"></h3><p id="mDesc"></p><b class="price" id="mPrice"></b></div></div>
+<script>
+const products=[
+["Шоколад","Тёмный шоколад 72%","Насыщенный какао-вкус с мягким благородным послевкусием.","🍫","от 190 ₽"],
+["Шоколад","Молочный с фундуком","Нежный шоколад и хрустящие кусочки обжаренного ореха.","🍫","от 210 ₽"],
+["Шоколад","Белый с ягодами","Сливочная сладость с яркими ягодными нотами.","🍓","от 220 ₽"],
+["Трюфели","Классический трюфель","Шоколадная сердцевина в нежной какао-обсыпке.","🍬","от 260 ₽"],
+["Трюфели","Фисташковый крем","Мягкая начинка с фисташковым настроением.","💚","от 290 ₽"],
+["Трюфели","Кофейный вечер","Глубокий шоколадный вкус с ароматом кофе.","☕","от 270 ₽"],
+["Мармелад","Ягодный микс","Фруктовые кубики с разными ягодными оттенками.","🍇","от 170 ₽"],
+["Мармелад","Цитрусовые дольки","Солнечный вкус апельсина, лимона и мандарина.","🍊","от 180 ₽"],
+["Мармелад","Садовая клубника","Мягкий мармелад с клубничным характером.","🍓","от 180 ₽"],
+["Карамель","Сливочная карамель","Тягучая карамель с мягким сливочным вкусом.","🍯","от 160 ₽"],
+["Карамель","Леденцы с ягодами","Прозрачные леденцы с фруктовым настроением.","🍭","от 140 ₽"],
+["Карамель","Морская соль","Сладкая карамель с тонкой солёной ноткой.","🧂","от 190 ₽"],
+["Зефир","Ванильное облако","Воздушный зефир с деликатным ванильным ароматом.","☁️","от 180 ₽"],
+["Зефир","Малиновый зефир","Лёгкая текстура и выразительная ягодная нота.","🍥","от 200 ₽"],
+["Зефир","Маршмеллоу радуга","Нежные кусочки для уютных сладких пауз.","🌈","от 170 ₽"],
+["Макаруны","Фисташковый макарон","Хрупкая оболочка и нежная ореховая начинка.","💚","от 150 ₽"],
+["Макаруны","Малина и ваниль","Ягодная свежесть в паре с мягкой ванилью.","🌸","от 150 ₽"],
+["Макаруны","Шоколадный макарон","Для тех, кто выбирает выразительный шоколад.","🍫","от 150 ₽"],
+["Печенье","Масляное печенье","Рассыпчатое печенье к чаю или какао.","🍪","от 160 ₽"],
+["Печенье","Шоколадная крошка","Домашний характер и кусочки шоколада.","🍪","от 190 ₽"],
+["Печенье","Миндальный бисквит","Нежная текстура с тонким миндальным ароматом.","🥮","от 200 ₽"],
+["Десерты","Мини-чизкейк","Сливочный десерт с ягодным акцентом.","🍰","от 320 ₽"],
+["Десерты","Шоколадный фондан","Десерт с насыщенным шоколадным характером.","🧁","от 350 ₽"],
+["Десерты","Ягодная тарталетка","Хрустящая основа и фруктовая свежесть.","🫐","от 310 ₽"],
+["Подарки","Коробка комплиментов","Ассорти небольших сладостей для приятного сюрприза.","🎁","от 650 ₽"],
+["Подарки","Шляпная коллекция","Подарочный набор с разнообразием вкусов.","🎩","от 890 ₽"],
+["Подарки","Чайная история","Сладкое сопровождение для уютного чаепития.","🫖","от 720 ₽"],
+["Сезонное","Зимняя сказка","Пряные, шоколадные и уютные сезонные мотивы.","❄️","от 390 ₽"],
+["Сезонное","Весенний сад","Лёгкие ягодные вкусы и цветочное настроение.","🌷","от 390 ₽"],
+["Сезонное","Летняя коллекция","Фруктовые сочетания, вдохновлённые летом.","☀️","от 390 ₽"]
+];
+const categories=["Все","Шоколад","Трюфели","Мармелад","Карамель","Зефир","Макаруны","Печенье","Десерты","Подарки","Сезонное"];
+let active="Все";
+const filters=document.getElementById("filters"),cards=document.getElementById("cards"),search=document.getElementById("search");
+categories.forEach(c=>{const b=document.createElement("button");b.className="filter"+(c==="Все"?" active":"");b.textContent=c;b.onclick=()=>{active=c;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()};filters.appendChild(b)});
+function render(){const q=search.value.toLowerCase().trim();const found=products.filter(p=>(active==="Все"||p[0]===active)&&p.slice(0,3).join(" ").toLowerCase().includes(q));cards.innerHTML="";if(!found.length){cards.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или категорию.</div>';return}
+found.forEach(p=>{const el=document.createElement("article");el.className="product";el.innerHTML=`<div class="product-art"><span>${p[3]}</span></div><div class="product-body"><div class="tag">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p><div class="product-foot"><span class="price">${p[4]}</span><button class="more">Подробнее</button></div></div>`;el.querySelector("button").onclick=()=>openProduct(p);cards.appendChild(el)})}
+function openProduct(p){document.getElementById("mEmoji").textContent=p[3];document.getElementById("mCat").textContent=p[0];document.getElementById("mTitle").textContent=p[1];document.getElementById("mDesc").textContent=p[2]+" Это пример позиции демонстрационного каталога.";document.getElementById("mPrice").textContent=p[4];document.getElementById("modal").classList.add("open")}
+search.addEventListener("input",render);document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("open");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")};document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("open")});render();
+</script>
+</body></html>
