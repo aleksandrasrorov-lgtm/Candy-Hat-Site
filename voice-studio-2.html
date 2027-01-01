@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candy Kingdom — Voice Studio 2.0</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --cream:#fff8ee;
+ --pink:#f5d6e5;
+ --purple:#e8dcfa;
+ --gold:#d8b46c;
+ --ink:#55445d;
+}
+body{
+ margin:0;
+ min-height:100vh;
+ color:var(--ink);
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(circle at 10% 10%,#fff 0,transparent 30%),
+ linear-gradient(135deg,#fff3e5,#f1e5ff,#ffe5ef);
+}
+header{text-align:center;padding:35px 15px 20px}
+h1{font-size:clamp(28px,6vw,48px);margin:0 0 10px}
+.subtitle{opacity:.7}
+.container{max-width:1100px;margin:auto;padding:16px}
+.hero{
+ padding:22px;border-radius:25px;
+ background:#ffffffb8;border:1px solid white;
+ box-shadow:0 12px 35px #76558b15;
+ margin-bottom:20px;line-height:1.6;
+}
+.status{
+ padding:13px 16px;border-radius:14px;
+ background:#fff9;margin:15px 0;
+ font-size:14px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:16px;
+}
+.card{
+ background:#ffffffdc;border:1px solid white;
+ border-radius:23px;padding:19px;
+ box-shadow:0 8px 25px #76558b12;
+}
+.person{display:flex;align-items:center;gap:13px}
+.avatar{
+ width:62px;height:62px;border-radius:20px;
+ display:grid;place-items:center;font-size:34px;
+ background:linear-gradient(135deg,#f9d9e8,#e8d9ff);
+}
+.person h2{margin:0 0 5px;font-size:21px}
+.role{font-size:12px;opacity:.65}
+label{
+ display:block;font-weight:bold;font-size:13px;
+ margin:17px 0 7px;
+}
+select,input[type=range],textarea{width:100%}
+select,textarea{
+ border:1px solid #e6d5eb;border-radius:12px;
+ padding:11px;background:white;color:var(--ink);
+ font:inherit;
+}
+textarea{resize:vertical;min-height:75px}
+input[type=range]{accent-color:#b77acb}
+.value{float:right;opacity:.65;font-weight:normal}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{
+ border:0;border-radius:13px;padding:12px 15px;
+ background:#ad7ac4;color:white;font-weight:bold;
+ cursor:pointer;transition:.2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+button.secondary{background:#eee1f4;color:#62466c}
+button.gold{background:#d6ad61;color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.panel{
+ background:#ffffffc9;border:1px solid white;
+ padding:20px;border-radius:22px;margin-top:20px;
+}
+.panel h2{margin-top:0}
+.small{font-size:12px;opacity:.65;line-height:1.5}
+footer{text-align:center;padding:30px;font-size:12px;opacity:.6}
+.pill{
+ display:inline-block;padding:6px 10px;
+ background:#f0e5f6;border-radius:20px;
+ font-size:11px;margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🎙️ Voice Studio 2.0</h1>
+ <div class="subtitle">Candy Kingdom · Лаборатория голосов персонажей</div>
+</header>
+
+<main class="container">
+
+ <section class="hero">
+  <h2>✨ Создай характер каждого голоса</h2>
+  Здесь можно выбирать доступные голоса устройства,
+  менять скорость и высоту речи, настраивать эмоциональную подачу
+  и сохранять индивидуальные настройки персонажей.
+  <div class="pill">ANDROID · WINDOWS · БРАУЗЕР</div>
+ </section>
+
+ <div class="status" id="systemStatus">
+  Проверяем доступные голосовые движки...
+ </div>
+
+ <div class="grid" id="characters"></div>
+
+ <section class="panel">
+  <h2>🎛️ Управление студией</h2>
+  <div class="buttons">
+   <button onclick="stopAll()">⏹ Остановить речь</button>
+   <button class="secondary" onclick="refreshVoices()">↻ Обновить голоса</button>
+   <button class="gold" onclick="resetAll()">Сбросить настройки</button>
+  </div>
+  <p class="small" id="globalStatus">
+   Настройки сохраняются в памяти этого браузера.
+  </p>
+ </section>
+
+ <section class="panel">
+  <h2>💡 Как добиться более естественного звучания?</h2>
+  <p class="small">
+   Качество зависит прежде всего от установленного голосового движка.
+   Выбирай русскоязычный голос с пометкой Natural, Enhanced или Online,
+   если он доступен на устройстве. Ползунки меняют подачу,
+   но сами по себе не превращают синтезированный голос в человеческую запись.
+  </p>
+ </section>
+</main>
+
+<footer>
+ CANDY KINGDOM · VOICE STUDIO 2.0 · 2027
+</footer>
+
+<script>
+const characters=[
+ {
+  id:"archie",name:"Арчи",role:"Главный кондитер",emoji:"🧑‍🍳",
+  pitch:1.04,rate:.94,emotion:"friendly",
+  text:"Привет! Рад тебя видеть! Сегодня нас ждёт настоящее кондитерское приключение!"
+ },
+ {
+  id:"bruno",name:"Бруно",role:"Пекарь",emoji:"🧔",
+  pitch:.85,rate:.88,emotion:"calm",
+  text:"Не торопись. Хорошая выпечка любит терпение, внимание и немного волшебства."
+ },
+ {
+  id:"lumi",name:"Люми",role:"Хранительница ягод",emoji:"🧚",
+  pitch:1.2,rate:1.02,emotion:"magical",
+  text:"Ой, посмотри! Я нашла удивительные ягоды! Кажется, они хранят маленькую тайну!"
+ },
+ {
+  id:"mira",name:"Мира",role:"Мастерица конфет",emoji:"👩‍🎨",
+  pitch:1.12,rate:1.0,emotion:"excited",
+  text:"У меня появилась потрясающая идея! Давай создадим совершенно новую конфету!"
+ },
+ {
+  id:"toma",name:"Тома",role:"Садовница",emoji:"👩‍🌾",
+  pitch:1,rate:.91,emotion:"gentle",
+  text:"Каждое растение требует заботы. И знаешь, сад всегда благодарит за внимание."
+ },
+ {
+  id:"felix",name:"Феликс",role:"Кот-книголюб",emoji:"🐱",
+  pitch:1.14,rate:.92,emotion:"playful",
+  text:"Мяу! Я прочитал одну очень интересную книгу. Там говорится о секретной конфетной стране!"
+ }
+];
+
+const presets={
+ friendly:{name:"Дружелюбный",pitch:1.04,rate:.94},
+ calm:{name:"Спокойный",pitch:.9,rate:.88},
+ magical:{name:"Сказочный",pitch:1.2,rate:1.0},
+ excited:{name:"Энергичный",pitch:1.12,rate:1.06},
+ gentle:{name:"Мягкий",pitch:1,rate:.9},
+ playful:{name:"Игривый",pitch:1.14,rate:.95}
+};
+
+const STORAGE="candyVoiceStudioV2";
+let voices=[];
+let settings={};
+
+try{
+ settings=JSON.parse(localStorage.getItem(STORAGE))||{};
+}catch(e){settings={}}
+
+function getSettings(c){
+ return settings[c.id]||{
+  voice:"",
+  pitch:c.pitch,
+  rate:c.rate,
+  text:c.text
+ };
+}
+
+function saveSettings(){
+ localStorage.setItem(STORAGE,JSON.stringify(settings));
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function render(){
+ const root=document.getElementById("characters");
+ root.innerHTML="";
+
+ characters.forEach(c=>{
+  const s=getSettings(c);
+
+  const options=voices.map((v,i)=>
+   `<option value="${i}" ${String(i)===String(s.voice)?"selected":""}>
+    ${escapeHTML(v.name)} — ${escapeHTML(v.lang)}
+   </option>`
+  ).join("");
+
+  const card=document.createElement("section");
+  card.className="card";
+
+  card.innerHTML=`
+   <div class="person">
+    <div class="avatar">${c.emoji}</div>
+    <div>
+     <h2>${c.name}</h2>
+     <div class="role">${c.role}</div>
+    </div>
+   </div>
+
+   <label>Голос устройства</label>
+   <select id="voice-${c.id}">
+    <option value="">Автоматический русский голос</option>
+    ${options}
+   </select>
+
+   <label>
+    Высота голоса
+    <span class="value" id="pv-${c.id}">${Number(s.pitch).toFixed(2)}</span>
+   </label>
+   <input id="pitch-${c.id}" type="range"
+    min=".5" max="1.7" step=".05" value="${s.pitch}">
+
+   <label>
+    Скорость речи
+    <span class="value" id="rv-${c.id}">${Number(s.rate).toFixed(2)}</span>
+   </label>
+   <input id="rate-${c.id}" type="range"
+    min=".65" max="1.3" step=".05" value="${s.rate}">
+
+   <label>Характер подачи</label>
+   <select id="emotion-${c.id}">
+    ${Object.entries(presets).map(([key,p])=>
+     `<option value="${key}" ${key===c.emotion?"selected":""}>${p.name}</option>`
+    ).join("")}
+   </select>
+
+   <label>Текст для озвучивания</label>
+   <textarea id="text-${c.id}">${escapeHTML(s.text||c.text)}</textarea>
+
+   <div class="buttons">
+    <button id="play-${c.id}">▶ Прослушать</button>
+    <button class="secondary" id="save-${c.id}">Сохранить</button>
+   </div>
+
+   <div class="small" id="status-${c.id}">Готов к настройке.</div>
+  `;
+
+  root.appendChild(card);
+
+  const pitch=card.querySelector("#pitch-"+c.id);
+  const rate=card.querySelector("#rate-"+c.id);
+  const emotion=card.querySelector("#emotion-"+c.id);
+
+  pitch.addEventListener("input",()=>{
+   card.querySelector("#pv-"+c.id).textContent=Number(pitch.value).toFixed(2);
+  });
+
+  rate.addEventListener("input",()=>{
+   card.querySelector("#rv-"+c.id).textContent=Number(rate.value).toFixed(2);
+  });
+
+  emotion.addEventListener("change",()=>{
+   const p=presets[emotion.value];
+   pitch.value=p.pitch;
+   rate.value=p.rate;
+   card.querySelector("#pv-"+c.id).textContent=p.pitch.toFixed(2);
+   card.querySelector("#rv-"+c.id).textContent=p.rate.toFixed(2);
+  });
+
+  card.querySelector("#play-"+c.id).onclick=()=>speakCharacter(c);
+
+  card.querySelector("#save-"+c.id).onclick=()=>{
+   settings[c.id]={
+    voice:card.querySelector("#voice-"+c.id).value,
+    pitch:Number(pitch.value),
+    rate:Number(rate.value),
+    text:card.querySelector("#text-"+c.id).value,
+    emotion:emotion.value
+   };
+   saveSettings();
+   card.querySelector("#status-"+c.id).textContent="✓ Настройки сохранены!";
+  };
+ });
+}
+
+function speakCharacter(c){
+ if(!("speechSynthesis" in window)){
+  alert("Синтез речи не поддерживается этим браузером.");
+  return;
+ }
+
+ const card=document.querySelector("#play-"+c.id).closest(".card");
+ const voiceIndex=card.querySelector("#voice-"+c.id).value;
+ const pitch=Number(card.querySelector("#pitch-"+c.id).value);
+ const rate=Number(card.querySelector("#rate-"+c.id).value);
+ const text=card.querySelector("#text-"+c.id).value.trim();
+
+ if(!text)return;
+
+ speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="ru-RU";
+ utterance.pitch=pitch;
+ utterance.rate=rate;
+ utterance.volume=1;
+
+ if(voiceIndex!=="" && voices[Number(voiceIndex)]){
+  utterance.voice=voices[Number(voiceIndex)];
+ }
+
+ card.querySelector("#status-"+c.id).textContent=
+  "🔊 Сейчас говорит "+c.name+"...";
+
+ utterance.onend=()=>{
+  card.querySelector("#status-"+c.id).textContent="Прослушивание завершено.";
+ };
+
+ utterance.onerror=()=>{
+  card.querySelector("#status-"+c.id).textContent="Ошибка воспроизведения.";
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+function stopAll(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ document.getElementById("globalStatus").textContent="Озвучка остановлена.";
+}
+
+function refreshVoices(){
+ if(!("speechSynthesis" in window)){
+  document.getElementById("systemStatus").textContent=
+   "Синтез речи не поддерживается.";
+  return;
+ }
+ voices=speechSynthesis.getVoices();
+ render();
+
+ const ru=voices.filter(v=>v.lang.toLowerCase().startsWith("ru"));
+
+ document.getElementById("systemStatus").textContent=
+  "Всего голосов: "+voices.length+
+  " · Русскоязычных: "+ru.length+
+  " · Голоса доступны для выбора.";
+}
+
+function resetAll(){
+ if(!confirm("Сбросить настройки всех персонажей?"))return;
+ settings={};
+ saveSettings();
+ stopAll();
+ render();
+ document.getElementById("globalStatus").textContent="Настройки сброшены.";
+}
+
+if("speechSynthesis" in window){
+ refreshVoices();
+ speechSynthesis.onvoiceschanged=refreshVoices;
+}else{
+ document.getElementById("systemStatus").textContent=
+  "Браузер не поддерживает синтез речи.";
+}
+</script>
+</body>
+</html>
