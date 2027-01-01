@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f8e9ee">
+<title>Конфетная Шляпа — Сладкое королевство</title>
+<style>
+:root{
+ --cream:#fff6e9;--pink:#efb9d0;--lilac:#cdb9e8;
+ --gold:#c69a50;--ink:#49354d;--dark:#34263c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);color:var(--ink);
+ font-family:Georgia,serif;overflow:hidden;
+}
+button{font:inherit;cursor:pointer}
+header{
+ height:64px;background:#fff9f0;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 18px;border-bottom:1px solid #e8d5d9;
+ position:relative;z-index:5;gap:8px;
+}
+.logo{font-size:clamp(15px,3vw,23px);font-weight:bold}
+.logo span{color:var(--gold)}
+.stats{display:flex;gap:12px;align-items:center;font-size:13px}
+.pill{background:#f2e3ed;border-radius:20px;padding:8px 12px}
+#game{
+ display:block;width:100%;height:calc(100dvh - 64px);
+ touch-action:none;
+}
+#hud{
+ position:fixed;top:76px;left:12px;z-index:3;
+ display:flex;flex-direction:column;gap:8px;
+ pointer-events:none;
+}
+.hudbox{
+ background:#fffaf0eF;border:1px solid #e6d4d8;
+ border-radius:14px;padding:10px 13px;
+ box-shadow:0 5px 15px #59405212;
+ font-size:13px;max-width:210px;
+}
+.hudbox b{color:#a575a2}
+#message{
+ position:fixed;bottom:115px;left:50%;
+ transform:translateX(-50%);
+ background:#49354d;color:white;
+ padding:12px 20px;border-radius:30px;
+ z-index:4;font-size:14px;white-space:nowrap;
+ opacity:0;transition:.2s;pointer-events:none;
+}
+#message.show{opacity:1}
+#controls{
+ position:fixed;bottom:18px;left:18px;z-index:5;
+ display:grid;grid-template-columns:48px 48px 48px;
+ grid-template-rows:48px 48px 48px;gap:4px;
+}
+.control{
+ border:1px solid #fff;background:#fff9;
+ border-radius:15px;color:#604a69;
+ font-size:21px;touch-action:none;
+}
+#up{grid-column:2}#left{grid-column:1;grid-row:2}
+#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
+#interact{
+ position:fixed;right:22px;bottom:36px;z-index:5;
+ width:75px;height:75px;border-radius:50%;
+ border:3px solid #fff;background:linear-gradient(145deg,#eac4db,#cdb9e8);
+ color:#49354d;font-size:12px;font-weight:bold;
+ box-shadow:0 5px 18px #49354d33;
+}
+#panel{
+ display:none;position:fixed;z-index:10;
+ inset:0;background:#34263c88;
+ align-items:center;justify-content:center;padding:18px;
+}
+#panel.open{display:flex}
+.dialog{
+ width:min(460px,100%);max-height:85dvh;overflow:auto;
+ background:#fff9f1;border:2px solid #e8d3b5;
+ border-radius:24px;padding:24px;
+ box-shadow:0 20px 70px #21162966;
+ animation:pop .25s ease-out;
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.dialog-head{display:flex;justify-content:space-between;align-items:center}
+.dialog h2{margin:8px 0;font-size:27px}
+.dialog p{line-height:1.65;color:#725e71}
+.dialog-icon{font-size:55px;text-align:center;margin:15px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.action{
+ border:0;border-radius:20px;padding:12px 17px;
+ background:#49354d;color:white;
+}
+.action.light{background:#eadbea;color:#49354d}
+.close{
+ border:0;background:#f0e3eb;border-radius:50%;
+ width:35px;height:35px;color:#49354d;
+}
+.collection{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.item{
+ background:#f7eaf0;border-radius:13px;padding:12px;
+ text-align:center;
+}
+.item span{display:block;font-size:30px;margin-bottom:5px}
+.item small{color:#866f83}
+#quest{font-size:13px;line-height:1.5}
+#mobileHint{
+ position:fixed;right:14px;top:76px;
+ background:#fffaf0dd;padding:8px 12px;
+ border-radius:12px;font-size:11px;z-index:3;
+}
+@media(min-width:850px){
+ #controls{left:35px;bottom:30px}
+ #interact{right:40px;bottom:40px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🍬 КОНФЕТНАЯ <span>ШЛЯПА</span></div>
+ <div class="stats">
+  <div class="pill">✨ <b id="score">0</b></div>
+  <button class="pill" onclick="openCollection()">🎒 Коллекция</button>
+ </div>
+</header>
+
+<canvas id="game"></canvas>
+
+<div id="hud">
+ <div class="hudbox"><b>ТВОЁ ПРИКЛЮЧЕНИЕ</b><br>Исследуй королевство и знакомься с его жителями.</div>
+ <div class="hudbox" id="quest">📜 Задание: поговори с Хранителем Шляпы.</div>
+</div>
+<div id="mobileHint">Двигайся кнопками или клавишами</div>
+<div id="message"></div>
+
+<div id="controls">
+ <button class="control" id="up">▲</button>
+ <button class="control" id="left">◀</button>
+ <button class="control" id="down">▼</button>
+ <button class="control" id="right">▶</button>
+</div>
+<button id="interact" onclick="interact()">ПОГОВОРИТЬ</button>
+
+<div id="panel">
+ <div class="dialog">
+  <div class="dialog-head">
+   <div class="eyebrow">Сладкое королевство</div>
+   <button class="close" onclick="closePanel()">✕</button>
+  </div>
+  <div id="panelContent"></div>
+ </div>
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+let W=0,H=0,scale=1;
+const world={w:1500,h:1100};
+const player={x:750,y:550,speed:3.1,face:0};
+let keys={},score=0,found=new Set(),talked=new Set();
+let quest=0,near=null,dialogueStep=0;
+let lastTime=0;
+let toastTimer;
+const camera={x:0,y:0};
+
+function resize(){
+ const rect=canvas.getBoundingClientRect();
+ W=canvas.width=rect.width*devicePixelRatio;
+ H=canvas.height=rect.height*devicePixelRatio;
+ scale=devicePixelRatio;
+ ctx.setTransform(scale,0,0,scale,0,0);
+}
+window.addEventListener("resize",resize);resize();
+
+const npcs=[
+ {id:"keeper",name:"Арчи — Хранитель Шляпы",x:750,y:420,emoji:"🎩",color:"#cdb9e8",
+  lines:[
+   "О! Новый гость в нашем королевстве! Добро пожаловать!",
+   "Я Арчи, Хранитель Шляпы. Здесь каждая сладость хранит свою историю.",
+   "Но сегодня кое-что случилось: магические конфеты потеряли свои искры.",
+   "Поможешь мне? Найди три волшебные сладости в королевстве!",
+   "Начни с шоколадной мастерской, а потом загляни в сад мармелада."
+  ]},
+ {id:"choco",name:"Бруно — шоколатье",x:360,y:360,emoji:"🍫",color:"#bd8a79",
+  lines:[
+   "Привет! Я Бруно, мастер шоколадных превращений.",
+   "Знаешь, настоящий шоколад начинается с какао-бобов.",
+   "Я спрятал здесь особенный шоколадный трюфель. Найди его!"
+  ]},
+ {id:"fairy",name:"Люми — карамельная фея",x:1120,y:360,emoji:"🧚",color:"#e8a9cb",
+  lines:[
+   "Привет-привет! Я Люми!",
+   "Моя магия живёт в карамели и ягодных ароматах.",
+   "В саду спрятана малиновая конфета. Она очень любит внимание!"
+  ]},
+ {id:"chef",name:"Мира — мастер десертов",x:1120,y:790,emoji:"👩‍🍳",color:"#d5b5e7",
+  lines:[
+   "Добро пожаловать в мою кондитерскую!",
+   "Я создаю десерты, которые рассказывают истории.",
+   "Секрет хорошего десерта — баланс вкуса, текстуры и настроения."
+  ]},
+ {id:"cat",name:"Плюш — кот-путешественник",x:360,y:790,emoji:"🐱",color:"#e6c68e",
+  lines:[
+   "Мяу! Я Плюш. Я знаю все тайные дорожки.",
+   "Говорят, где-то неподалёку спрятана золотая карамель.",
+   "Но я расскажу только тому, кто поделится со мной хорошим настроением!"
+  ]}
+];
+
+const sweets=[
+ {id:"truffle",name:"Шоколадный трюфель",emoji:"🍫",x:250,y:490,
+  story:"Маленький шоколадный шарик с нежной сердцевиной. Его история началась с желания создать лакомство, похожее на драгоценность."},
+ {id:"berry",name:"Малиновая конфета",emoji:"🍓",x:1260,y:460,
+  story:"Яркая ягодная сладость. В ней встречаются лёгкая кислинка и мягкая сладость спелой малины."},
+ {id:"caramel",name:"Золотая карамель",emoji:"🍬",x:1250,y:900,
+  story:"Золотистая карамель напоминает о старинных кондитерских мастерских и терпеливой работе мастеров."},
+ {id:"macaron",name:"Лавандовый макарун",emoji:"🧁",x:250,y:900,
+  story:"Нежный миндальный десерт с цветочным характером. Маленькое произведение кондитерского искусства."},
+ {id:"star",name:"Звёздная конфета",emoji:"⭐",x:750,y:940,
+  story:"Редкая конфета из легенд королевства. Говорят, она появляется только у тех, кто исследует мир."}
+];
+
+const buildings=[
+ {x:90,y:220,w:260,h:190,name:"Шоколадная мастерская",emoji:"🍫",color:"#c99a8d"},
+ {x:1080,y:220,w:260,h:190,name:"Карамельный сад",emoji:"🍭",color:"#e9b9ce"},
+ {x:1080,y:660,w:260,h:190,name:"Кондитерская Миры",emoji:"🧁",color:"#d0bce8"},
+ {x:90,y:660,w:260,h:190,name:"Дом путешественников",emoji:"🏡",color:"#dfc99e"}
+];
+
+function draw(){
+ const vw=W/scale,vh=H/scale;
+ ctx.clearRect(0,0,vw,vh);
+ camera.x=Math.max(0,Math.min(world.w-vw,player.x-vw/2));
+ camera.y=Math.max(0,Math.min(world.h-vh,player.y-vh/2));
+ ctx.save();ctx.translate(-camera.x,-camera.y);
+ ctx.fillStyle="#e9e9c9";ctx.fillRect(0,0,world.w,world.h);
+ // grass
+ for(let y=20;y<world.h;y+=65){
+  for(let x=20;x<world.w;x+=65){
+   ctx.fillStyle=(x+y)%3?"#dce5c5":"#e4e9cd";
+   ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill();
+  }
+ }
+ // paths
+ ctx.fillStyle="#f8e4c9";
+ ctx.fillRect(0,500,world.w,105);
+ ctx.fillRect(695,0,110,world.h);
+ ctx.fillStyle="#eed7c4";
+ ctx.fillRect(340,300,820,20);
+ ctx.fillRect(340,800,820,20);
+ // pond
+ ctx.fillStyle="#b7d9d8";ctx.beginPath();ctx.ellipse(750,180,145,72,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e5f3e9";ctx.font="20px Georgia";ctx.textAlign="center";ctx.fillText("Озеро ванильных облаков",750,185);
+ // trees
+ for(let i=0;i<32;i++){
+  const x=35+(i*173)%1430,y=30+(i*251)%1030;
+  if((x>300&&x<1200&&y>250&&y<850)||Math.abs(x-750)<90)continue;
+  tree(x,y);
+ }
+ buildings.forEach(b=>{
+  ctx.fillStyle="#fff6e9";ctx.fillRect(b.x-5,b.y+12,b.w+10,b.h+10);
+  ctx.fillStyle=b.color;ctx.fillRect(b.x,b.y,b.w,b.h);
+  ctx.fillStyle="#fff1df";
+  ctx.fillRect(b.x+25,b.y+35,55,60);
+  ctx.fillRect(b.x+b.w-80,b.y+35,55,60);
+  ctx.fillStyle="#805c6e";
+  ctx.fillRect(b.x+b.w/2-35,b.y+b.h-75,70,75);
+  ctx.font="40px Arial";ctx.textAlign="center";ctx.fillText(b.emoji,b.x+b.w/2,b.y+115);
+  ctx.fillStyle="#49354d";ctx.font="bold 15px Georgia";
+  ctx.fillText(b.name,b.x+b.w/2,b.y+b.h+30);
+ });
+ // sweet pickups
+ sweets.forEach(s=>{
+  if(found.has(s.id))return;
+  ctx.font="32px Arial";ctx.textAlign="center";
+  ctx.fillText(s.emoji,s.x,s.y);
+  ctx.fillStyle="#c69a50";ctx.font="12px Georgia";
+  ctx.fillText("✦",s.x+18,s.y-19);
+ });
+ // NPCs
+ npcs.forEach(n=>{
+  const bob=Math.sin(Date.now()/450+n.x)*3;
+  character(n.x,n.y+bob,n.emoji,n.color,n.name);
+ });
+ // player
+ character(player.x,player.y,"🧙","#d2b4e8","Ты");
+ // interaction radius
+ if(near){
+  ctx.strokeStyle="#c69a50";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(near.x,near.y,42,0,Math.PI*2);ctx.stroke();
+ }
+ ctx.restore();
+}
+
+function tree(x,y){
+ ctx.fillStyle="#ad805e";ctx.fillRect(x-5,y,10,25);
+ ctx.fillStyle="#a9c49b";ctx.beginPath();ctx.arc(x,y-5,23,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e7b9cc";ctx.beginPath();ctx.arc(x-8,y-10,4,0,Math.PI*2);ctx.fill();
+}
+function character(x,y,emoji,color,name){
+ ctx.fillStyle="#49354d22";
+ ctx.beginPath();ctx.ellipse(x,y+15,20,8,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,19,0,Math.PI*2);ctx.fill();
+ ctx.font="29px Arial";ctx.textAlign="center";ctx.fillText(emoji,x,y+10);
+ ctx.fillStyle="#49354d";ctx.font="12px Georgia";ctx.fillText(name,x,y-28);
+}
+
+function update(dt){
+ let dx=0,dy=0;
+ if(keys.ArrowUp||keys.w)dy--;
+ if(keys.ArrowDown||keys.s)dy++;
+ if(keys.ArrowLeft||keys.a)dx--;
+ if(keys.ArrowRight||keys.d)dx++;
+ if(dx||dy){
+  const len=Math.hypot(dx,dy);
+  dx/=len;dy/=len;
+  const nx=Math.max(30,Math.min(world.w-30,player.x+dx*player.speed*dt));
+  const ny=Math.max(30,Math.min(world.h-30,player.y+dy*player.speed*dt));
+  player.x=nx;player.y=ny;
+ }
+ near=null;
+ for(const n of npcs){
+  if(Math.hypot(player.x-n.x,player.y-n.y)<75){near=n;break;}
+ }
+ if(!near){
+  for(const s of sweets){
+   if(!found.has(s.id)&&Math.hypot(player.x-s.x,player.y-s.y)<55){near=s;break;}
+  }
+ }
+ document.getElementById("interact").textContent=near?"ВЗАИМОДЕЙСТВИЕ":"ПОГОВОРИТЬ";
+}
+
+function loop(t){
+ const dt=Math.min((t-lastTime)/16.67||1,2.5);
+ lastTime=t;update(dt);draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+window.addEventListener("keydown",e=>{
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[e.key]=true;
+ if(e.key==="e"||e.key===" "){interact();}
+});
+window.addEventListener("keyup",e=>keys[e.key]=false);
+
+["up","down","left","right"].forEach(id=>{
+ const el=document.getElementById(id);
+ const k={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[id];
+ el.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointerup",()=>keys[k]=false);
+ el.addEventListener("pointercancel",()=>keys[k]=false);
+ el.addEventListener("lostpointercapture",()=>keys[k]=false);
+});
+
+canvas.addEventListener("pointerdown",e=>{
+ const rect=canvas.getBoundingClientRect();
+ const x=e.clientX-rect.left+camera.x;
+ const y=e.clientY-rect.top+camera.y;
+ const target=[...npcs,...sweets.filter(s=>!found.has(s.id))]
+ .find(o=>Math.hypot(o.x-x,o.y-y)<65);
+ if(target){
+  player.x=target.x+(target.x>player.x?-35:35);
+  player.y=target.y+25;
+  setTimeout(interact,100);
+ }
+});
+
+function interact(){
+ if(!near){notify("Подойди поближе к жителю или сладости.");return;}
+ if(near.id){
+  talk(near);
+ }else{
+  collect(near);
+ }
+}
+
+function talk(n){
+ const first=!talked.has(n.id);
+ talked.add(n.id);
+ let line=n.lines[dialogueStep%n.lines.length];
+ dialogueStep++;
+ if(n.id==="keeper"&&quest===0){
+  quest=1;updateQuest();
+ }
+ if(n.id==="keeper"&&found.size>=3){
+  quest=2;updateQuest();
+  line="Ты нашёл три волшебные сладости! Королевство снова сияет! Получи звёздную конфету и звание друга Шляпы!";
+ }
+ openDialog(n.emoji,n.name,line,
+  first?"Продолжить":"Ещё поговорить",()=>closePanel());
+}
+
+function collect(s){
+ if(found.has(s.id))return;
+ found.add(s.id);score+=10;
+ document.getElementById("score").textContent=score;
+ if(found.size>=3&&quest===1){quest=2;updateQuest();}
+ openDialog(s.emoji,s.name,s.story,
+ "Добавлено в коллекцию ✓",()=>closePanel());
+ notify("Найдена новая сладость! +10 искр");
+}
+
+function updateQuest(){
+ const q=document.getElementById("quest");
+ if(quest===0)q.textContent="📜 Задание: поговори с Хранителем Шляпы.";
+ if(quest===1)q.textContent="✨ Задание: найди три волшебные сладости. "+found.size+"/3";
+ if(quest===2)q.textContent="🏆 Задание выполнено! Ты спас сладкое королевство.";
+}
+
+function openDialog(icon,title,text,button,action){
+ document.getElementById("panelContent").innerHTML="";
+ const area=document.getElementById("panelContent");
+ const art=document.createElement("div");art.className="dialog-icon";art.textContent=icon;
+ const h=document.createElement("h2");h.textContent=title;
+ const p=document.createElement("p");p.textContent=text;
+ const actions=document.createElement("div");actions.className="dialog-actions";
+ const b=document.createElement("button");b.className="action";b.textContent=button;b.onclick=action;
+ actions.appendChild(b);
+ area.append(art,h,p,actions);
+ document.getElementById("panel").classList.add("open");
+}
+function closePanel(){document.getElementById("panel").classList.remove("open")}
+function openCollection(){
+ const area=document.getElementById("panelContent");
+ area.innerHTML="<h2>🎒 Моя коллекция</h2><p>Собранные сокровища сладкого королевства.</p>";
+ const grid=document.createElement("div");grid.className="collection";
+ sweets.forEach(s=>{
+  const item=document.createElement("div");item.className="item";
+  const icon=document.createElement("span");icon.textContent=found.has(s.id)?s.emoji:"❔";
+  const name=document.createElement("b");name.textContent=found.has(s.id)?s.name:"Неизвестная сладость";
+  const small=document.createElement("small");small.textContent=found.has(s.id)?"Открыто":"Ещё не найдено";
+  item.append(icon,name,document.createElement("br"),small);grid.appendChild(item);
+ });
+ area.appendChild(grid);
+ document.getElementById("panel").classList.add("open");
+}
+function notify(text){
+ const el=document.getElementById("message");
+ el.textContent=text;el.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+document.getElementById("panel").addEventListener("click",e=>{
+ if(e.target.id==="panel")closePanel();
+});
+updateQuest();
+</script>
+</body>
+</html>
