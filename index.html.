@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f2">
+<title>Конфетная Шляпа — искусство сладостей</title>
+<style>
+:root {
+  --cream:#fff7ef;
+  --pink:#f5c5d5;
+  --lilac:#d9c9ed;
+  --gold:#bd9654;
+  --ink:#493849;
+  --white:#fffdfb;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+}
+button,input { font:inherit; }
+button { cursor:pointer; }
+header {
+  position:sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between;
+  align-items:center; gap:20px;
+  padding:16px 7%;
+  background:#fffaf4ed;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #eadbd4;
+}
+.logo { font-size:23px; font-weight:bold; letter-spacing:1px; }
+.logo span { color:var(--gold); }
+nav { display:flex; gap:22px; flex-wrap:wrap; }
+nav a { color:var(--ink); text-decoration:none; font-size:14px; }
+nav a:hover { color:#b77c9d; }
+.cart {
+  border:1px solid var(--gold); border-radius:30px;
+  background:transparent; padding:10px 16px; color:var(--ink);
+}
+.hero {
+  min-height:570px; padding:90px 8%;
+  display:grid; grid-template-columns:1.1fr .9fr;
+  align-items:center; gap:40px;
+  background:
+    radial-gradient(circle at 80% 30%,#e8d9f4 0,transparent 30%),
+    radial-gradient(circle at 15% 80%,#f8d5df 0,transparent 30%),
+    var(--cream);
+}
+.eyebrow {
+  color:var(--gold); text-transform:uppercase;
+  letter-spacing:4px; font-size:12px;
+}
+h1 { font-size:clamp(45px,7vw,82px); line-height:1.02; margin:18px 0; }
+.hero p { font-size:18px; line-height:1.7; max-width:540px; }
+.primary {
+  display:inline-block; margin-top:20px;
+  padding:15px 25px; border:0; border-radius:30px;
+  background:var(--ink); color:white;
+  text-decoration:none; transition:.25s;
+}
+.primary:hover { transform:translateY(-3px); background:#80617d; }
+.hat-scene {
+  display:grid; place-items:center; min-height:330px;
+}
+.hat {
+  width:260px; height:230px; position:relative;
+  animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 22px 18px #8f718344);
+}
+.hat-top {
+  position:absolute; width:175px; height:150px;
+  left:42px; top:12px;
+  border-radius:80px 80px 24px 24px;
+  background:linear-gradient(135deg,#d9c4ed,#f2c5d8);
+  transform:rotate(-8deg);
+}
+.hat-brim {
+  position:absolute; width:260px; height:65px;
+  left:0; bottom:10px; border-radius:50%;
+  background:linear-gradient(135deg,#f6d5df,#d5c2e8);
+  border:5px solid #fff3e7;
+}
+.hat-band {
+  position:absolute; left:49px; top:119px;
+  width:165px; height:22px; transform:rotate(-8deg);
+  background:linear-gradient(90deg,#bd9654,#f6e1a8,#bd9654);
+}
+.sparkle {
+  position:absolute; color:#bd9654; font-size:32px;
+  animation:twinkle 2s infinite alternate;
+}
+.sparkle.one { top:0; right:10px; }
+.sparkle.two { bottom:40px; left:0; animation-delay:1s; }
+@keyframes float { 50% { transform:translateY(-13px) rotate(3deg); } }
+@keyframes twinkle { to { opacity:.35; transform:scale(.7) rotate(30deg); } }
+section { padding:75px 7%; }
+.section-head { text-align:center; margin-bottom:35px; }
+.section-head h2 { font-size:clamp(30px,5vw,45px); margin:10px; }
+.section-head p { color:#8b7784; }
+.catalog-tools {
+  display:flex; justify-content:space-between;
+  align-items:center; flex-wrap:wrap; gap:14px;
+  margin-bottom:25px;
+}
+#search {
+  width:min(100%,330px); padding:13px 17px;
+  border:1px solid #e6d5d9; border-radius:30px;
+  background:white; outline:none;
+}
+.filters { display:flex; gap:8px; flex-wrap:wrap; }
+.filter {
+  border:1px solid #dfcbd7; background:white;
+  border-radius:25px; padding:9px 14px; color:var(--ink);
+  transition:.2s;
+}
+.filter.active,.filter:hover {
+  background:var(--ink); color:white; border-color:var(--ink);
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:23px;
+}
+.product {
+  background:var(--white); border:1px solid #f0e2df;
+  border-radius:19px; overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  animation:appear .5s both;
+}
+.product:hover { transform:translateY(-7px); box-shadow:0 15px 35px #76546d18; }
+.product-art {
+  height:180px; display:grid; place-items:center;
+  font-size:75px;
+  background:linear-gradient(135deg,#f9e6df,#eee2f5);
+}
+.product-info { padding:19px; }
+.product-info small { color:var(--gold); letter-spacing:1px; }
+.product-info h3 { margin:9px 0; font-size:21px; }
+.product-info p { color:#867781; font:14px/1.5 Arial,sans-serif; min-height:42px; }
+.product-bottom {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.price { font-size:19px; font-weight:bold; }
+.add {
+  border:0; background:#ead8e9; color:#493849;
+  padding:10px 14px; border-radius:20px;
+}
+.add:hover { background:#d8bddb; }
+.empty { text-align:center; padding:45px; grid-column:1/-1; }
+.story {
+  background:linear-gradient(120deg,#f2e5f1,#fff0e8);
+  text-align:center;
+}
+.story-inner { max-width:800px; margin:auto; }
+.story h2 { font-size:42px; }
+.story p { font-size:18px; line-height:1.8; }
+.values {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:20px; margin-top:35px;
+}
+.value {
+  padding:25px; border:1px solid #e8d8dd;
+  border-radius:18px; background:#fffaf7;
+}
+.value b { display:block; font-size:19px; margin-bottom:10px; }
+.value span { font-size:14px; color:#877783; line-height:1.6; }
+footer {
+  padding:35px 7%; text-align:center;
+  background:#493849; color:#fff1e9;
+}
+footer p { color:#d9c7d4; font-size:13px; }
+.toast {
+  position:fixed; bottom:25px; right:20px; z-index:20;
+  background:var(--ink); color:white; padding:15px 22px;
+  border-radius:14px; opacity:0; transform:translateY(15px);
+  transition:.3s; pointer-events:none;
+}
+.toast.show { opacity:1; transform:translateY(0); }
+@keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@media(max-width:850px) {
+  .hero { grid-template-columns:1fr; text-align:center; padding-top:65px; }
+  .hero p { margin:auto; }
+  .products { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .values { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  header { padding:13px 4%; flex-wrap:wrap; }
+  nav { order:3; width:100%; justify-content:center; gap:15px; }
+  .logo { font-size:19px; }
+  .hero { padding:55px 6%; }
+  .products { grid-template-columns:1fr; }
+  section { padding:55px 5%; }
+  .catalog-tools { justify-content:center; }
+  #search { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">КОНФЕТНАЯ <span>ШЛЯПА</span></div>
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#story">История</a>
+    <a href="#philosophy">Философия</a>
+  </nav>
+  <button class="cart" onclick="showCart()">Корзина: <span id="cartCount">0</span></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Авторская кондитерская</div>
+    <h1>Сладкое<br>искусство<br>в деталях.</h1>
+    <p>Мир необычных вкусов, изящных десертов и маленьких сладких историй. Добро пожаловать в «Конфетную Шляпу».</p>
+    <a class="primary" href="#catalog">Открыть коллекцию</a>
+  </div>
+  <div class="hat-scene">
+    <div class="hat">
+      <div class="hat-top"></div>
+      <div class="hat-band"></div>
+      <div class="hat-brim"></div>
+      <span class="sparkle one">✦</span>
+      <span class="sparkle two">✧</span>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="section-head">
+    <div class="eyebrow">Наши творения</div>
+    <h2>Коллекция сладостей</h2>
+    <p>У каждой сладости свой характер и своя история.</p>
+  </div>
+  <div class="catalog-tools">
+    <input id="search" type="search" placeholder="Найти любимую сладость..." oninput="render()">
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-inner">
+    <div class="eyebrow">Наша история</div>
+    <h2>Всё начинается с идеи</h2>
+    <p>«Конфетная Шляпа» — это вымышленный авторский кондитерский бренд, созданный вокруг простой мысли: сладости могут быть чем-то большим, чем просто десерт.</p>
+    <p>Мы представляем кондитерский мир, в котором каждая деталь имеет значение: сочетание вкусов, текстура, оформление и настроение.</p>
+    <p><b>Каждая сладость — маленькое произведение искусства.</b></p>
+  </div>
+</section>
+
+<section id="philosophy">
+  <div class="section-head">
+    <div class="eyebrow">То, во что мы верим</div>
+    <h2>Философия бренда</h2>
+    <p>Три принципа, на которых строится наш сладкий мир.</p>
+  </div>
+  <div class="values">
+    <div class="value"><b>✧ Творчество</b><span>Не бояться необычных сочетаний и превращать привычное в нечто особенное.</span></div>
+    <div class="value"><b>♡ Внимание к деталям</b><span>Красота рождается из мелочей: формы, текстуры, цвета и вкуса.</span></div>
+    <div class="value"><b>✦ Эмоции</b><span>Сладость должна оставлять впечатление и становиться частью приятного воспоминания.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">КОНФЕТНАЯ <span>ШЛЯПА</span></div>
+  <p>Каждая сладость — маленькое произведение искусства.</p>
+  <p>© 2027 Конфетная Шляпа. Концепция авторского кондитерского бренда.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const sweets = [
+ ["Шоколад","Тёмный шоколад","Насыщенный шоколад с благородной горчинкой.","🍫",290],
+ ["Шоколад","Молочная нежность","Мягкий молочный шоколад с бархатной текстурой.","🍫",270],
+ ["Шоколад","Белый бархат","Белый шоколад с нежным сливочным вкусом.","🤍",280],
+ ["Шоколад","Шоколад с фундуком","Хрустящий фундук в шоколадной оболочке.","🌰",320],
+ ["Трюфели","Трюфель классический","Шоколадная начинка с какао-пудрой.","🍬",350],
+ ["Трюфели","Фисташковый трюфель","Ореховая начинка и тонкий шоколадный слой.","💚",390],
+ ["Трюфели","Карамельный трюфель","Нежный шоколад с тягучей карамелью.","🍯",370],
+ ["Мармелад","Ягодный сад","Фруктовый мармелад с ягодными нотами.","🍓",240],
+ ["Мармелад","Цитрусовый микс","Апельсин, лимон и лёгкая кислинка.","🍊",250],
+ ["Мармелад","Вишнёвые облака","Мягкий мармелад с ароматом вишни.","🍒",260],
+ ["Карамель","Золотая карамель","Классическая сливочная карамель.","🍮",220],
+ ["Карамель","Морская соль","Карамель с интересным солоноватым оттенком.","🧂",250],
+ ["Карамель","Яблочная карамель","Яблочная сладость с карамельными нотами.","🍏",240],
+ ["Зефир и маршмеллоу","Ванильный зефир","Воздушный десерт с ароматом ванили.","☁️",260],
+ ["Зефир и маршмеллоу","Розовое облако","Нежный ягодный зефир.","🌸",270],
+ ["Зефир и маршмеллоу","Маршмеллоу","Мягкие воздушные сладости.","🍡",230],
+ ["Макаруны","Лавандовый макарун","Хрустящая оболочка и нежная начинка.","💜",310],
+ ["Макаруны","Малиновый макарун","Яркий ягодный вкус и кремовая начинка.","🌺",310],
+ ["Макаруны","Фисташковый макарун","Ореховый крем и миндальная основа.","💚",330],
+ ["Печенье и бисквиты","Масляное печенье","Рассыпчатое печенье со сливочным вкусом.","🍪",210],
+ ["Печенье и бисквиты","Шоколадный бисквит","Мягкий бисквит с шоколадными нотами.","🍰",290],
+ ["Печенье и бисквиты","Миндальное печенье","Ароматный миндаль и хрустящая текстура.","🥠",250],
+ ["Авторские десерты","Лавандовый сон","Десерт с цветочными и сливочными нотами.","🪻",450],
+ ["Авторские десерты","Фиалковый мусс","Воздушный мусс с необычным ароматом.","🧁",470],
+ ["Авторские десерты","Ягодная сфера","Ягодный десерт с нежной сердцевиной.","🔮",490],
+ ["Подарочные наборы","Коробка впечатлений","Подборка фирменных шоколадных сладостей.","🎁",1200],
+ ["Подарочные наборы","Розовая коллекция","Набор нежных десертов в розовой гамме.","🎀",1450],
+ ["Подарочные наборы","Золотая шляпа","Праздничный набор авторских конфет.","👑",1800],
+ ["Сезонные коллекции","Зимняя сказка","Сезонная коллекция с пряными нотами.","❄️",520],
+ ["Сезонные коллекции","Весенний букет","Лёгкие ягодные и цветочные сочетания.","🌷",520]
+];
+
+const categories = ["Все","Шоколад","Трюфели","Мармелад","Карамель","Зефир и маршмеллоу","Макаруны","Печенье и бисквиты","Авторские десерты","Подарочные наборы","Сезонные коллекции"];
+let active = "Все";
+let cart = [];
+
+const filters = document.getElementById("filters");
+categories.forEach(category => {
+  const button = document.createElement("button");
+  button.className = "filter" + (category === active ? " active" : "");
+  button.textContent = category;
+  button.onclick = () => {
+    active = category;
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    render();
+  };
+  filters.appendChild(button);
+});
+
+function render() {
+  const query = document.getElementById("search").value.toLowerCase().trim();
+  const list = sweets.filter(item =>
+    (active === "Все" || item[0] === active) &&
+    (item[1] + " " + item[2] + " " + item[0]).toLowerCase().includes(query)
+  );
+  const area = document.getElementById("products");
+  area.innerHTML = "";
+  if (!list.length) {
+    area.innerHTML = '<div class="empty">Ничего не найдено. Попробуйте другой запрос ✧</div>';
+    return;
+  }
+  list.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "product";
+    const art = document.createElement("div");
+    art.className = "product-art";
+    art.textContent = item[3];
+    const info = document.createElement("div");
+    info.className = "product-info";
+    const category = document.createElement("small");
+    category.textContent = item[0];
+    const name = document.createElement("h3");
+    name.textContent = item[1];
+    const desc = document.createElement("p");
+    desc.textContent = item[2];
+    const bottom = document.createElement("div");
+    bottom.className = "product-bottom";
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = item[4].toLocaleString("ru-RU") + " ₽";
+    const add = document.createElement("button");
+    add.className = "add";
+    add.textContent = "Добавить +";
+    add.onclick = () => addToCart(item);
+    bottom.append(price,add);
+    info.append(category,name,desc,bottom);
+    card.append(art,info);
+    area.appendChild(card);
+  });
+}
+
+function addToCart(item) {
+  cart.push(item);
+  document.getElementById("cartCount").textContent = cart.length;
+  toast("Добавлено: " + item[1]);
+}
+
+function showCart() {
+  if (!cart.length) {
+    toast("Корзина пока пуста");
+    return;
+  }
+  const total = cart.reduce((sum,item) => sum + item[4],0);
+  toast("В корзине: " + cart.length + " шт. · " + total.toLocaleString("ru-RU") + " ₽");
+}
+
+let toastTimer;
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"),2500);
+}
+
+render();
+</script>
+</body>
+</html>
